@@ -19,7 +19,8 @@ internal sealed class GetUserBankAccountsHandler(IBankAccountRepository reposito
                 a.BankType.Name,
                 a.Nickname,
                 a.ExternalAccountId,
-                a.HasApiCredentials))
+                a.HasApiCredentials,
+                a.AccessGrants.Select(g => g.GroupId).ToList()))
             .ToList();
     }
 }
