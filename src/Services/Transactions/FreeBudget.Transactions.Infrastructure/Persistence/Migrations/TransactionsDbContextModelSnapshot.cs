@@ -218,6 +218,61 @@ namespace FreeBudget.Transactions.Infrastructure.Persistence.Migrations
                     b.ToTable("import_layouts", (string)null);
                 });
 
+            modelBuilder.Entity("FreeBudget.Transactions.Domain.Entities.SharingRule", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid>("CreatedByUserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("created_by_user_id");
+
+                    b.Property<Guid>("GroupId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("group_id");
+
+                    b.Property<DateTime?>("ModifiedAt")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("modified_at");
+
+                    b.Property<Guid>("PaidByMemberId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("paid_by_member_id");
+
+                    b.Property<string>("ParticipantMemberIds")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("participant_member_ids");
+
+                    b.Property<string>("Pattern")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("pattern");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("integer")
+                        .HasColumnName("priority");
+
+                    b.Property<string>("RuleMatchType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("match_type");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedByUserId");
+
+                    b.ToTable("sharing_rules", (string)null);
+                });
+
             modelBuilder.Entity("FreeBudget.Transactions.Domain.Entities.Transaction", b =>
                 {
                     b.Property<Guid>("Id")
