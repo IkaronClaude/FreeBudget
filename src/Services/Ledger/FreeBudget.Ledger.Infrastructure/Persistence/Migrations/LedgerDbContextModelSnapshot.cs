@@ -30,7 +30,7 @@ namespace FreeBudget.Ledger.Infrastructure.Persistence.Migrations
                         .HasColumnName("id");
 
                     b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("timestamp with time zone")
+                        .HasColumnType("timestamp without time zone")
                         .HasColumnName("created_at");
 
                     b.Property<Guid>("CreatedByUserId")
@@ -44,7 +44,7 @@ namespace FreeBudget.Ledger.Infrastructure.Persistence.Migrations
                         .HasColumnName("description");
 
                     b.Property<DateTime>("EntryDate")
-                        .HasColumnType("timestamp with time zone")
+                        .HasColumnType("timestamp without time zone")
                         .HasColumnName("entry_date");
 
                     b.Property<string>("EntryType")
@@ -58,16 +58,16 @@ namespace FreeBudget.Ledger.Infrastructure.Persistence.Migrations
                         .HasColumnName("group_id");
 
                     b.Property<DateTime?>("ModifiedAt")
-                        .HasColumnType("timestamp with time zone")
+                        .HasColumnType("timestamp without time zone")
                         .HasColumnName("modified_at");
 
-                    b.Property<Guid>("OwedByUserId")
+                    b.Property<Guid>("OwedByMemberId")
                         .HasColumnType("uuid")
-                        .HasColumnName("owed_by_user_id");
+                        .HasColumnName("owed_by_member_id");
 
-                    b.Property<Guid>("PaidByUserId")
+                    b.Property<Guid>("PaidByMemberId")
                         .HasColumnType("uuid")
-                        .HasColumnName("paid_by_user_id");
+                        .HasColumnName("paid_by_member_id");
 
                     b.Property<Guid?>("TransactionId")
                         .HasColumnType("uuid")
@@ -77,7 +77,7 @@ namespace FreeBudget.Ledger.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("GroupId");
 
-                    b.HasIndex("PaidByUserId");
+                    b.HasIndex("PaidByMemberId");
 
                     b.HasIndex("TransactionId")
                         .HasFilter("transaction_id IS NOT NULL");
