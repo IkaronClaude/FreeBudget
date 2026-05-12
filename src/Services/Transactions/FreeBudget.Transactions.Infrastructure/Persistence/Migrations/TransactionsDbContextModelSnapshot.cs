@@ -322,6 +322,10 @@ namespace FreeBudget.Transactions.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("import_batch_id");
 
+                    b.Property<Guid?>("MatchedTransactionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("matched_transaction_id");
+
                     b.Property<DateTime?>("ModifiedAt")
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("modified_at");
@@ -337,6 +341,9 @@ namespace FreeBudget.Transactions.Infrastructure.Persistence.Migrations
                     b.HasIndex("Category");
 
                     b.HasIndex("ImportBatchId");
+
+                    b.HasIndex("MatchedTransactionId")
+                        .HasFilter("matched_transaction_id IS NOT NULL");
 
                     b.HasIndex("BankAccountId", "ExternalTransactionId")
                         .IsUnique()
