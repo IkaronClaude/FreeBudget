@@ -210,6 +210,16 @@ namespace FreeBudget.Transactions.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(200)")
                         .HasColumnName("running_balance_column");
 
+                    b.Property<string>("TargetAmountColumn")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("target_amount_column");
+
+                    b.Property<string>("TargetCurrencyColumn")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("target_currency_column");
+
                     b.HasKey("Id");
 
                     b.HasIndex("BankAccountId")
