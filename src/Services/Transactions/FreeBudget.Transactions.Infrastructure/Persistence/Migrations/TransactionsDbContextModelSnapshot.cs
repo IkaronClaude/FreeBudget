@@ -141,6 +141,11 @@ namespace FreeBudget.Transactions.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("created_by_user_id");
 
+                    b.Property<string>("CurrencyAccountMappings")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("currency_account_mappings");
+
                     b.Property<string>("CurrencyColumn")
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)")
