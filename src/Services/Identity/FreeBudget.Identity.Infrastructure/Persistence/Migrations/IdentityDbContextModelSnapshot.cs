@@ -39,6 +39,11 @@ namespace FreeBudget.Identity.Infrastructure.Persistence.Migrations
                         .HasColumnType("timestamp without time zone")
                         .HasColumnName("created_at");
 
+                    b.Property<string>("CurrencyCode")
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)")
+                        .HasColumnName("currency_code");
+
                     b.Property<string>("ExternalAccountId")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)")
@@ -55,7 +60,6 @@ namespace FreeBudget.Identity.Infrastructure.Persistence.Migrations
                         .HasColumnName("modified_at");
 
                     b.Property<string>("Nickname")
-                        .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)")
                         .HasColumnName("nickname");
@@ -64,9 +68,15 @@ namespace FreeBudget.Identity.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("owner_user_id");
 
+                    b.Property<Guid?>("ParentBankAccountId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("parent_bank_account_id");
+
                     b.HasKey("Id");
 
                     b.HasIndex("OwnerUserId");
+
+                    b.HasIndex("ParentBankAccountId");
 
                     b.ToTable("bank_accounts", (string)null);
                 });
